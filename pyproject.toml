@@ -1,0 +1,11 @@
+[tool.black]
+line-length = 80
+target-version = ['py310']
+skio-string-nomalization = false
+
+[tool.isort]
+profile = "black"
+line_length = 80
+multi_line_output = 3
+
+

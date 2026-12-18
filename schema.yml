@@ -1,0 +1,7 @@
+openapi: 3.0.3
+info:
+  title: my daneshkhar project API
+  version: 1.0.0
+  description: I love my project
+paths: {}
+components: {}

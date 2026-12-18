@@ -1,0 +1,14 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\Ali\\daneshkhar\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": false,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestPath": "C:\\Users\\Ali\\daneshkhar\\Scripts\\pytest.exe",
+  "python.testing.pytestArgs": [
+    "."
+  ],
+  "terminal.integrated.env.windows": {
+    "VIRTUAL_ENV": "C:\\Users\\Ali\\daneshkhar",
+    "PATH": "C:\\Users\\Ali\\daneshkhar\\Scripts;${env:PATH}"
+  }
+}
