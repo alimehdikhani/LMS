@@ -27,12 +27,10 @@ from .models import Profile
 from .serializers import *
 from auditlog.models import LogEntry
 from rest_framework import viewsets
+from.permissions import *
 
-@api_view(["GET"])
-def profile_list(request):
-    profiles = Profile.objects.all()
-    serializer = ProfileSerializer(profiles, many=True)  # DÜZELTME: değişken adı serializer yapıldı
-    return Response(serializer.data)
+
+
 
 
 class ProfileFilter(django_filters.FilterSet):
@@ -64,6 +62,7 @@ class ProfilePagination(PageNumberPagination):
 class profilelistview(ReadOnlyModelViewSet):
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
+    permission_classes =[IsInstructorOrStaff]
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     filterset_class = ProfileFilter
     search_fields = ["full_name", "github_link"]
@@ -71,16 +70,6 @@ class profilelistview(ReadOnlyModelViewSet):
     ordering = ["-created_at"]
     pagination_class = ProfilePagination
 
-
-class profilecachedlistview(ReadOnlyModelViewSet):
-    queryset = Profile.objects.all()
-    serializer_class = ProfileSerializer
-    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
-    filterset_class = ProfileFilter
-    search_fields = ["full_name", "github_link"]
-    ordering_fields = ["created_at", "rating", "full_name"]
-    ordering = ["-created_at"]
-    pagination_class = ProfilePagination
 
 
 class profilelistcreateview(ListCreateAPIView):
@@ -88,52 +77,16 @@ class profilelistcreateview(ListCreateAPIView):
     serializer_class = ProfileSerializer
 
 
-class ProfileRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
-    queryset = Profile.objects.all()
-    serializer_class = ProfileSerializer
 
 
-class Profileview(ModelViewSet):
-    queryset = Profile.objects.all()
-    serializer_class = ProfileSerializer
 
 
-class Cachedview(APIView):
-    def get(self, request):
-        data = cache.get("profile_stats")
-        if not data:
-            total = Profile.objects.count()
-            top_rating = Profile.objects.order_by("-rating").first()  # DÜZELTME: '-ratting' -> '-rating'
-            data = {
-                "count": total,
-                "top_user": top_rating.full_name if top_rating else None,
-            }
-            cache.set("profile_stats", data, timeout=300)
-        return Response(data)
 
 
-@receiver(post_save, sender=Profile)
-def clear_profile_cache(sender, instance, **kwargs):
-    cache.delete("profile_stats")
-    cache.delete_pattern("views.decorators.cache*")
 
 
-class ProfileTestviewset(ReadOnlyModelViewSet):
-    queryset = Profile.objects.all()
-    serializer_class = ProfileSerializer
-
-    def retrieve(self, request, *args, **kwargs):
-        pk = kwargs.get("pk")
-        if pk == 800:
-            raise Http404("پروفایل پیدا نشد")
-        return super().retrieve(request, *args, **kwargs)
 
 
-# DÜZELTME: Fonksiyon ismi yukarıdaki api_view ile çakışmaması için değiştirildi
-def print_profile_names(request): 
-    profiles = Profile.objects.all()
-    for profile in profiles:
-        print(profile.user.first_name)
 
 
 class ProfileNplusview(APIView):
