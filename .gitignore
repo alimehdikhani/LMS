@@ -1,2 +1,4 @@
 daneshkhar /Lib/
 .env
+__pycache__/
+*.pyc
