@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "accounts",
     "course",
     "users",
+    "notification" ,
     
     "drf_spectacular",
 # "nplusone.ext.django" ,
