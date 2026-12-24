@@ -7,7 +7,7 @@ from rest_framework.filters import SearchFilter , OrderingFilter
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework.response import Response
-
+from notification.tasks import *    
 from django.utils import timezone
 from django_redis import get_redis_connection
 from .models import *

@@ -47,7 +47,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "accounts",
     "course",
+    "lessons",
     "users",
+    "notification",
     
     "drf_spectacular",
 # "nplusone.ext.django" ,
