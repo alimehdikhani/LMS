@@ -79,6 +79,12 @@ class CreateInVoiceView(generics.CreateAPIView):
         else:
             serializer.save(user=self.request.user , course=course ,amount=course.price)
 
+            send_notification_task.delay(
+                user_id = self.request.user.id,
+                title = 'صدور فاکتر جدید',
+                message= f'برای دوره {course.title} ایجاد شد'
+            )
+
 class PayInvoiceView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -89,6 +95,15 @@ class PayInvoiceView(APIView):
         InVoice.mark_paid(fake_referance_code)
 
         Enrolment.objects.get_or_create(user=request.user ,course=InVoice.course)
+
+        send_notification_task.delay(
+                        user_id = self.request.user.id,
+                        title = 'پرداخت موفقیت آمیز بود',
+                        message= f'پرداخت برای خرید دوره{InVoice.id} موفقیت امیز بود'
+                    )
+        
+
+
         return Response({'detail':'پرداخت با موفقیت انجام شد',  'peyment_referance':fake_referance_code})
         
            

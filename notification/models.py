@@ -15,7 +15,7 @@ class Notification(models.Model):
 
 
     def __str__(self):
-        return f'{self.user.last_name}' - {self.title}
+        return f'{self.user.last_name} - {self.title}'
 
 
 
